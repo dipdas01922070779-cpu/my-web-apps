@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Calculator 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ff6b81, #f7b42c);
+      color: white;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 20px;
+      width: 80%;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      text-align: center;
+    }
+    button {
+      background: #ff3366;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff5588;
+    }
+    .result {
+      font-size: 22px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>💞 Love Calculator 💞</h2>
+    <input type="text" id="name1" placeholder="Enter your name">
+    <input type="text" id="name2" placeholder="Enter partner's name">
+    <button onclick="calculateLove()">Check Love %</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculateLove() {
+      const name1 = document.getElementById('name1').value.trim();
+      const name2 = document.getElementById('name2').value.trim();
+      if (name1 === '' || name2 === '') {
+        alert('Please enter both names!');
+        return;
+      }
+      const lovePercent = Math.floor(Math.random() * 51) + 50; // 50–100%
+      document.getElementById('result').innerText = 
+        `${name1} ❤️ ${name2} = ${lovePercent}% Love Match!`;
+    }
+  </script>
+</body>
+</html>
